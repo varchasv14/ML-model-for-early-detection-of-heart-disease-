@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: url('https://media.licdn.com/dms/image/v2/C4D12AQG6m1ak4RFC6g/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1617703841384?e=2147483647&v=beta&t=SLzjJ0UL75q_-XSIHZ5c3HKF0Tbamej3gMdtaEc6tVI') no-repeat center center fixed;
+            background-size: cover;
+            animation: gradientBG 15s ease infinite;
+        }
+        .container {
+            background-color: rgb(209 159 159 / 80%);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgb(28 28 28 / 10%);
+            max-width: 800px;
+            width: 100%;
+            animation: fadeIn 1s ease-out;
+        }
+        .header {
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            text-align: center;
+            color: #333;
+            margin: 0 0 1rem 0;
+        }
+        .result-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .result {
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .result.high-risk {
+            color: #d9534f;
+        }
+        .result.low-risk {
+            color: #5cb85c;
+        }
+        .patient-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .detail-item {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+        .suggestions {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+        }
+        .home-button {
+            display: block;
+            width: 200px;
+            margin: 0 auto;
+            padding: 0.75rem;
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .home-button:hover {
+            background-color: #0056b3;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+       
+        <div class="result-container">
+            <div class="result {{ 'high-risk' if prediction == 1 else 'low-risk' }}">
+                {{ "High risk of heart disease" if prediction == 1 else "Low risk of heart disease" }}
+            </div>
+        </div>
+        <h2>Patient Details</h2>
+        <div class="patient-details">
+            {% for key, value in patient_data.items() %}
+            <div class="detail-item">
+                <strong>{{ key }}:</strong> {{ value }}
+            </div>
+            {% endfor %}
+        </div>
+        <h2>Suggestions</h2>
+        <div class="suggestions">
+            {% if prediction == 1 %}
+            <p>Based on the prediction, it is recommended that you:</p>
+            <ul>
+                <li>Consult with a cardiologist as soon as possible for a thorough evaluation.</li>
+                <li>Monitor your blood pressure and cholesterol levels regularly.</li>
+                <li>Adopt a heart-healthy diet rich in fruits, vegetables, and whole grains.</li>
+                <li>Engage in regular physical activity, as recommended by your doctor.</li>
+                <li>Quit smoking if you currently smoke.</li>
+                <li>Manage stress through relaxation techniques or counseling.</li>
+            </ul>
+            {% else %}
+            <p>Although the prediction suggests a lower risk, it's still important to maintain a healthy lifestyle:</p>
+            <ul>
+                <li>Continue with regular check-ups and screenings as recommended by your doctor.</li>
+                <li>Maintain a balanced diet rich in fruits, vegetables, and whole grains.</li>
+                <li>Engage in regular physical activity, aiming for at least 150 minutes of moderate exercise per week.</li>
+                <li>Avoid smoking and limit alcohol consumption.</li>
+                <li>Manage stress through healthy coping mechanisms.</li>
+                <li>Stay informed about heart health and continue to monitor your risk factors.</li>
+            </ul>
+            {% endif %}
+        </div>
+        <a href="/" class="home-button">Back to Home</a>
+    </div>
+</body>
+</html>
